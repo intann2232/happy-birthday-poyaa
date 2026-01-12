@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Poyaa 💙</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+.background{
+  position:fixed;
+  inset:0;
+  background:url('bg1.jpeg') center/cover no-repeat;
+  animation: zoom 8s infinite;
+  transition: background-image 1.5s ease;
+  z-index:-1;
+}
+
+@keyframes zoom{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.88);
+  width:90%;
+  max-width:360px;
+  margin:auto;
+  margin-top:15vh;
+  padding:25px;
+  border-radius:22px;
+  text-align:center;
+  animation: fade 1.5s;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* FOTO BULAT */
+.photo{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #6fa8ff;
+  margin-bottom:15px;
+}
+
+/* GETER */
+.shake{
+  animation: shake 0.3s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-3px)}
+  50%{transform:translateX(3px)}
+  75%{transform:translateX(-3px)}
+  100%{transform:translateX(0)}
+}
+
+/* BUTTON */
+button{
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#6fa8ff;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* LOVE & EMOJI */
+.emoji{
+  position:fixed;
+  bottom:-20px;
+  font-size:26px;
+  animation: float 5s linear forwards;
+}
+
+@keyframes float{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="card">
+  <img src="kita.jpeg" class="photo" id="mainPhoto">
+
+  <h1>Happy Birthday 🎉</h1>
+  <h2>Poyaa 💙</h2>
+
+  <p>
+    Selamat ulang tahun yaa sayangku 🤍  
+    Terima kasih sudah selalu ada  
+    Aku sayang kamu, hari ini, besok, dan seterusnya.
+  </p>
+
+  <button onclick="startLove()">Klik aku 💌</button>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+/* BACKGROUND FOTO */
+const bg = ["bg1.jpeg","bg2.jpeg","bg3.jpeg"];
+let i = 0;
+
+setInterval(()=>{
+  i = (i+1) % bg.length;
+  document.querySelector(".background").style.backgroundImage =
+    `url('${bg[i]}')`;
+},4000);
+
+/* LOVE + MUSIK + GETER */
+function startLove(){
+  document.getElementById("music").play();
+  document.getElementById("mainPhoto").classList.add("shake");
+
+  setInterval(()=>{
+    const e=document.createElement("div");
+    e.className="emoji";
+    e.innerHTML = Math.random()>0.5 ? "💖" : "🐻";
+    e.style.left=Math.random()*100+"vw";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),5000);
+  },300);
+}
+</script>
+
+</body>
+</html>
