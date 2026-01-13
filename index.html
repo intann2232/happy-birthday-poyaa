@@ -16,6 +16,7 @@
 body{
   height:100vh;
   overflow:hidden;
+  background:#000;
 }
 
 /* BACKGROUND */
@@ -36,15 +37,19 @@ body{
 
 /* CARD */
 .card{
-  background:rgba(255,255,255,0.88);
+  background:rgba(255,255,255,0.9);
   width:90%;
   max-width:360px;
   margin:auto;
-  margin-top:15vh;
+  margin-top:12vh;
   padding:25px;
   border-radius:22px;
   text-align:center;
-  animation: fade 1.5s;
+  animation: fade 1.2s;
+}
+
+.hidden{
+  display:none;
 }
 
 @keyframes fade{
@@ -64,7 +69,7 @@ body{
 
 /* GETER */
 .shake{
-  animation: shake 0.3s infinite;
+  animation: shake 0.25s infinite;
 }
 
 @keyframes shake{
@@ -77,8 +82,8 @@ body{
 
 /* BUTTON */
 button{
-  margin-top:15px;
-  padding:12px 25px;
+  margin-top:18px;
+  padding:12px 26px;
   border:none;
   border-radius:30px;
   background:#6fa8ff;
@@ -87,11 +92,11 @@ button{
   cursor:pointer;
 }
 
-/* LOVE & EMOJI */
+/* EMOJI */
 .emoji{
   position:fixed;
   bottom:-20px;
-  font-size:26px;
+  font-size:28px;
   animation: float 5s linear forwards;
 }
 
@@ -108,7 +113,8 @@ button{
 
 <div class="background"></div>
 
-<div class="card">
+<!-- PAGE 1 -->
+<div class="card" id="page1">
   <img src="kita.jpeg" class="photo" id="mainPhoto">
 
   <h1>Happy Birthday 🎉</h1>
@@ -116,17 +122,30 @@ button{
 
   <p>
     Selamat ulang tahun yaa sayangku 🤍  
-    Terima kasih sudah selalu ada  
-    Aku sayang kamu, hari ini, besok, dan seterusnya.
+    Terima kasih sudah selalu ada.  
+    Aku sayang kamu hari ini, besok, dan seterusnya 💞
   </p>
 
   <button onclick="startLove()">Klik aku 💌</button>
 </div>
 
-<audio id="music" src="music.mp3"></audio>
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h1>Untuk Kamu 🤍</h1>
+  <p>
+    Aku nggak janji jadi yang paling sempurna,  
+    tapi aku janji selalu ada buat kamu.  
+    Terima kasih sudah lahir  
+    dan jadi rumah paling nyaman buat aku 🐻💙
+  </p>
+
+  <button onclick="back()">Balik 💙</button>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
 
 <script>
-/* BACKGROUND FOTO */
+/* BACKGROUND SLIDE */
 const bg = ["bg1.jpeg","bg2.jpeg","bg3.jpeg"];
 let i = 0;
 
@@ -136,8 +155,11 @@ setInterval(()=>{
     `url('${bg[i]}')`;
 },4000);
 
-/* LOVE + MUSIK + GETER */
+/* START */
 function startLove(){
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+
   document.getElementById("music").play();
   document.getElementById("mainPhoto").classList.add("shake");
 
@@ -148,9 +170,15 @@ function startLove(){
     e.style.left=Math.random()*100+"vw";
     document.body.appendChild(e);
     setTimeout(()=>e.remove(),5000);
-  },300);
+  },280);
+}
+
+function back(){
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
 }
 </script>
 
 </body>
 </html>
+
